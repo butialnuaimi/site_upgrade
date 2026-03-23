@@ -1,0 +1,27 @@
+{
+  "articles": [
+    {
+      "path": "about.html",
+      "title": "About this site",
+      "description": "I created this site using only R programming language (libraries distill, rmarkdown, and postcards).\nYou can find here information about me and visualization that was done with R for political project.",
+      "author": [],
+      "contents": "\r\n\r\n\r\n\r\n",
+      "last_modified": "2026-03-23T18:48:16+02:00"
+    },
+    {
+      "path": "blog.html",
+      "title": "Blog",
+      "author": [],
+      "contents": "\r\n\r\n\r\n\r\n",
+      "last_modified": "2026-03-23T18:48:16+02:00"
+    },
+    {
+      "path": "index.html",
+      "title": "Buti Alnuaimi",
+      "author": [],
+      "contents": "\r\n\r\n          \r\n          \r\n          My R-Based Website\r\n          \r\n          \r\n          Home\r\n          About\r\n          Blog\r\n          ☰\r\n          \r\n          \r\n      \r\n        \r\n          \r\n            \r\n              \r\n            \r\n              Buti Alnuaimi\r\n            \r\n            \r\n              \r\n                \r\n            \r\n          \r\n        \r\n        \r\n        \r\n          \r\n            I am interested in applying statistical methods to\r\n            real-world political and social questions. I enjoy working\r\n            with R to simulate experiments, estimate causal effects, and\r\n            communicate results through clear visualizations. My\r\n            academic interests include experimental design, causal\r\n            inference, and the ethical implications of data-driven\r\n            decision-making. I focus on translating quantitative\r\n            findings into plain-language insights for non-technical\r\n            audiences. I am particularly interested in political\r\n            behavior, public opinion, and digital campaign strategies. I\r\n            aim to continue developing skills in regression modeling,\r\n            experimental analysis, and responsible data use.\r\n          \r\n        \r\n      \r\n    \r\n\r\n    \r\n      \r\n        \r\n          \r\n            \r\n              \r\n            \r\n              Buti Alnuaimi\r\n            \r\n            \r\n              \r\n                \r\n                                  \r\n              \r\n            \r\n            \r\n              I am interested in applying statistical methods to\r\n              real-world political and social questions. I enjoy working\r\n              with R to simulate experiments, estimate causal effects,\r\n              and communicate results through clear visualizations. My\r\n              academic interests include experimental design, causal\r\n              inference, and the ethical implications of data-driven\r\n              decision-making. I focus on translating quantitative\r\n              findings into plain-language insights for non-technical\r\n              audiences. I am particularly interested in political\r\n              behavior, public opinion, and digital campaign strategies.\r\n              I aim to continue developing skills in regression\r\n              modeling, experimental analysis, and responsible data\r\n              use.\r\n            \r\n        \r\n      \r\n    \r\n\r\n    \r\n    \r\n    ",
+      "last_modified": "2026-03-23T18:48:19+02:00"
+    }
+  ],
+  "collections": ["posts/posts.json"]
+}

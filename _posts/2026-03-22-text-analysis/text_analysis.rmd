@@ -1,0 +1,165 @@
+---
+title: "Text analysis using R"
+description: |
+  Analysis of Alice’s Adventures in Wonderland by Lewis Carroll (text 1) and The
+  Adventures of Sherlock Holmes by Arthur Conan Doyle (text 2) using R.
+author:
+  - name: Buti Alnuami
+date: 03-22-2026
+output:
+  distill::distill_article
+---
+
+
+```{r}
+#Packages used:
+library(httr)
+library(stringr)
+library(tidyverse)
+library(tidytext)
+library(quanteda.textstats)
+library(syuzhet)
+library(wordcloud)
+library(quanteda)
+```
+
+```{r}
+#Reading txt files from Gutenberg site:
+url_1 <- "https://www.gutenberg.org/files/11/11-0.txt"
+response_1 <- GET(url_1)
+text_1 <- content(response_1, "text", encoding = "UTF-8")
+url_2 <- "https://www.gutenberg.org/files/1661/1661-0.txt"
+response_2 <- GET(url_2)
+text_2 <- content(response_2, "text", encoding = "UTF-8")
+```
+
+```{r}
+#Comparison of number of words in two texts:
+words_1 <- str_count(text_1, "\\S+")
+words_2 <- str_count(text_2, "\\S+")
+cat("Number of words in text 1:", words_1, "\n")
+cat("Number of words in text 2:", words_2, "\n")
+```
+
+```{r}
+#Comparison of number of sentences in two texts:
+sent_1 <- quanteda::ntoken(tokens(text_1, what = "sentence"))
+sent_2 <- quanteda::ntoken(tokens(text_2, what = "sentence"))
+cat("Number of sentences in text 1:", sent_1, "\n")
+cat("Number of sentences in text 2:", sent_2, "\n")
+```
+
+```{r}
+#Comparison of number of characters in two texts:
+cat("Number of characters in text 1:", nchar(text_1), "\n")
+cat("Number of characters in text 2:", nchar(text_2), "\n")
+```
+
+```{r}
+#Comparison of number of letters in two texts:
+letters_1 <- str_count(text_1, "[A-Za-z]")
+letters_2 <- str_count(text_2, "[A-Za-z]")
+cat("Number of letters in text 1:", letters_1, "\n")
+cat("Number of letters in text 2:", letters_2, "\n")
+```
+
+```{r}
+#Comparison of average number of words in sentence in two texts:
+avg_1 <- round(words_1 / sent_1, 2)
+avg_2 <- round(words_2 / sent_2, 2)
+cat("Average number of words in sentence in text 1:", avg_1, "\n")
+cat("Average number of words in sentence in text 2:", avg_2, "\n")
+```
+
+```{r}
+#Comparison of sentiments in two texts:
+sentiment_1 <- mean(get_sentiment(text_1, method = "syuzhet"))
+sentiment_2 <- mean(get_sentiment(text_2, method = "syuzhet"))
+cat("Sentiments in text 1:", round(sentiment_1, 3), "\n")
+cat("Sentiments in text 2:", round(sentiment_2, 3), "\n")
+```
+
+```{r}
+#Comparison of ease or reading of two texts:
+readability_1 <- textstat_readability(text_1, measure = "Flesch")
+readability_2 <- textstat_readability(text_2, measure = "Flesch")
+cat("Ease of reading of text 1:", round(readability_1$Flesch, 2), "\n")
+cat("Ease of reading of text 2:", round(readability_2$Flesch, 2), "\n")
+```
+
+```{r}
+#Loading and getting stopwords:
+stop_words_1 <- stopwords::stopwords("en")
+stop_words_2 <- stopwords::stopwords("en")
+```
+
+```{r}
+#Conversion of texts to lower case and removing punctuation:
+text_1_clean <- str_replace_all(tolower(text_1), "[^a-z\\s]", "")
+text_2_clean <- str_replace_all(tolower(text_2), "[^a-z\\s]", "")
+```
+
+```{r}
+#Tokenization of texts:
+tokens_1 <- unlist(str_split(text_1_clean, "\\s+"))
+tokens_2 <- unlist(str_split(text_2_clean, "\\s+"))
+```
+
+```{r}
+#Updating stopwords:
+stop_words_1 <- c(stop_words_1, "dont", "im")
+stop_words_2 <- c(stop_words_2, "may", "can", "must", "shall")
+```
+
+```{r}
+#Exclusion of stopwords:
+filtered_tokens_1 <- tokens_1[!tokens_1 %in% stop_words_1]
+filtered_tokens_2 <- tokens_2[!tokens_2 %in% stop_words_2]
+```
+
+```{r}
+#Calculation of frequencies for words:
+tokens_counts_1 <- table(filtered_tokens_1)
+tokens_counts_2 <- table(filtered_tokens_2)
+```
+
+```{r}
+#Detection of most common words:
+top_1 <- sort(tokens_counts_1, decreasing = TRUE)[1:20]
+top_2 <- sort(tokens_counts_2, decreasing = TRUE)[1:20]
+```
+
+```{r}
+#Barplot for most common words for text 1:
+barplot(top_1,
+        las = 2,
+        main = "Top 20 Most Common Words (Text 1)",
+        xlab = "Words",
+        ylab = "Frequency")
+```
+
+```{r}
+#Barplot for most common words for text 2:
+barplot(top_2,
+        las = 2,
+        main = "Top 20 Most Common Words (Text 2)",
+        xlab = "Words",
+        ylab = "Frequency")
+```
+
+```{r}
+#Wordcloud for most common words for text 1:
+wordcloud(names(tokens_counts_1),
+          freq = tokens_counts_1,
+          max.words = 100,
+          colors = brewer.pal(8, "Dark2"))
+```
+
+```{r}
+#Wordcloud for most common words for text 2:
+wordcloud(names(tokens_counts_2),
+          freq = tokens_counts_2,
+          max.words = 100,
+          colors = brewer.pal(8, "Dark2"))
+```
+
